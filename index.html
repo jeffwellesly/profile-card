@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jeff Wellesly</title>
+  <style>
+    :root[data-theme="light"] {
+      --bg: #f4f4f5;
+      --card: #ffffff;
+      --text-primary: #18181b;
+      --text-secondary: #52525b;
+      --tag-bg: #e4e4e7;
+      --tag-text: #3f3f46;
+      --tag-hover-bg: #18181b;
+      --tag-hover-text: #ffffff;
+      --toggle-bg: #d4d4d8;
+      --toggle-knob: #ffffff;
+      --link: #2563eb;
+      --link-hover: #1d4ed8;
+      --shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #09090b;
+      --card: #18181b;
+      --text-primary: #fafafa;
+      --text-secondary: #a1a1aa;
+      --tag-bg: #27272a;
+      --tag-text: #d4d4d8;
+      --tag-hover-bg: #fafafa;
+      --tag-hover-text: #18181b;
+      --toggle-bg: #3f3f46;
+      --toggle-knob: #fafafa;
+      --link: #60a5fa;
+      --link-hover: #93c5fd;
+      --shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text-primary);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      transition: background 0.25s, color 0.25s;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      padding: 48px 40px;
+      max-width: 480px;
+      width: 100%;
+      text-align: center;
+      transition: background 0.25s, box-shadow 0.25s;
+      position: relative;
+    }
+
+    /* Toggle */
+    .toggle-wrap {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .toggle-label {
+      font-size: 13px;
+      color: var(--text-secondary);
+      user-select: none;
+      cursor: pointer;
+    }
+
+    .toggle {
+      width: 44px;
+      height: 24px;
+      background: var(--toggle-bg);
+      border-radius: 999px;
+      position: relative;
+      cursor: pointer;
+      border: none;
+      transition: background 0.25s;
+      flex-shrink: 0;
+    }
+
+    .toggle::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 18px;
+      height: 18px;
+      background: var(--toggle-knob);
+      border-radius: 50%;
+      transition: transform 0.25s;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+    }
+
+    [data-theme="dark"] .toggle::after {
+      transform: translateX(20px);
+    }
+
+    /* Avatar */
+    .avatar-wrap {
+      position: relative;
+      width: 96px;
+      height: 96px;
+      margin: 0 auto 24px;
+      cursor: pointer;
+    }
+
+    .avatar {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: -1px;
+      overflow: hidden;
+      transition: filter 0.2s;
+    }
+
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .avatar-wrap:hover .avatar {
+      filter: brightness(0.75);
+    }
+
+    .avatar-overlay {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      opacity: 0;
+      transition: opacity 0.2s;
+      pointer-events: none;
+      color: #fff;
+    }
+
+    .avatar-wrap:hover .avatar-overlay {
+      opacity: 1;
+    }
+
+    .avatar-overlay span {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      line-height: 1;
+    }
+
+    #photo-input {
+      display: none;
+    }
+
+    /* Name */
+    h1 {
+      font-size: clamp(28px, 6vw, 36px);
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      line-height: 1.1;
+      margin-bottom: 16px;
+    }
+
+    .divider {
+      width: 40px;
+      height: 3px;
+      background: linear-gradient(90deg, #6366f1, #8b5cf6);
+      border-radius: 2px;
+      margin: 0 auto 20px;
+    }
+
+    /* Bio */
+    .bio {
+      font-size: 15px;
+      line-height: 1.7;
+      color: var(--text-secondary);
+      margin-bottom: 28px;
+    }
+
+    /* Skill tags */
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-bottom: 32px;
+    }
+
+    .tag {
+      background: var(--tag-bg);
+      color: var(--tag-text);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 16px;
+      border-radius: 999px;
+      transition: background 0.2s, color 0.2s, transform 0.15s;
+      cursor: default;
+      letter-spacing: 0.01em;
+    }
+
+    .tag:hover {
+      background: var(--tag-hover-bg);
+      color: var(--tag-hover-text);
+      transform: translateY(-2px);
+    }
+
+    /* Contact link */
+    .contact {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--link);
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: color 0.2s, gap 0.2s;
+    }
+
+    .contact:hover {
+      color: var(--link-hover);
+      gap: 12px;
+    }
+
+    .contact svg {
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 480px) {
+      .card {
+        padding: 44px 24px 36px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="toggle-wrap">
+      <span class="toggle-label" id="toggle-label">Light</span>
+      <button class="toggle" id="theme-toggle" aria-label="Toggle dark mode"></button>
+    </div>
+
+    <div class="avatar-wrap" id="avatar-wrap" title="Click to upload photo">
+      <div class="avatar" id="avatar">JW</div>
+      <div class="avatar-overlay">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+          <circle cx="12" cy="13" r="4"/>
+        </svg>
+        <span>Upload</span>
+      </div>
+      <input type="file" id="photo-input" accept="image/*" aria-label="Upload profile photo" />
+    </div>
+
+    <h1>Jeff Wellesly</h1>
+    <div class="divider"></div>
+
+    <p class="bio">
+      Product leader with 10 years of experience across startups and big tech,
+      shipping 0-to-1 products used by millions. MBA from the University of
+      Washington with an AI specialization.
+    </p>
+
+    <div class="tags">
+      <span class="tag">0-to-1 Product</span>
+      <span class="tag">GenAI &amp; LLM</span>
+      <span class="tag">Growth &amp; Strategy</span>
+    </div>
+
+    <a href="mailto:welleslyjeff@gmail.com" class="contact">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="2" y="4" width="20" height="16" rx="2"/>
+        <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+      </svg>
+      Contact Me
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M5 12h14M12 5l7 7-7 7"/>
+      </svg>
+    </a>
+  </div>
+
+  <script>
+    // Theme toggle
+    const toggle = document.getElementById('theme-toggle');
+    const label = document.getElementById('toggle-label');
+    const html = document.documentElement;
+
+    const saved = localStorage.getItem('theme') || 'light';
+    html.setAttribute('data-theme', saved);
+    label.textContent = saved === 'dark' ? 'Dark' : 'Light';
+
+    toggle.addEventListener('click', () => {
+      const next = html.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      html.setAttribute('data-theme', next);
+      label.textContent = next === 'dark' ? 'Dark' : 'Light';
+      localStorage.setItem('theme', next);
+    });
+
+    // Photo upload
+    const avatarWrap = document.getElementById('avatar-wrap');
+    const avatar = document.getElementById('avatar');
+    const photoInput = document.getElementById('photo-input');
+
+    function setPhoto(dataUrl) {
+      avatar.innerHTML = `<img src="${dataUrl}" alt="Profile photo" />`;
+    }
+
+    const savedPhoto = localStorage.getItem('avatar-photo');
+    if (savedPhoto) setPhoto(savedPhoto);
+
+    avatarWrap.addEventListener('click', () => photoInput.click());
+
+    photoInput.addEventListener('change', () => {
+      const file = photoInput.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const dataUrl = e.target.result;
+        setPhoto(dataUrl);
+        localStorage.setItem('avatar-photo', dataUrl);
+      };
+      reader.readAsDataURL(file);
+    });
+  </script>
+</body>
+</html>
